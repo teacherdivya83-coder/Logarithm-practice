@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Logarithm Practice Simulation</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f9; color: #333; padding: 20px; }
+    h1, h2, h3 { text-align: center; }
+    .instructions { background: #fff3cd; border: 1px solid #ffeeba; padding: 15px; border-radius: 10px; margin-bottom: 20px; }
+    .question-box { background: white; border-radius: 12px; padding: 20px; margin: 15px auto; max-width: 700px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    button { margin-top: 10px; padding: 8px 12px; border: none; border-radius: 8px; background: #4CAF50; color: white; cursor: pointer; }
+    button:hover { background: #45a049; }
+    .feedback { margin-top: 10px; font-weight: bold; }
+    .log { font-family: 'Cambria Math', 'DejaVu Math TeX Gyre', serif; }
+    sup { font-size: smaller; }
+  </style>
+</head>
+<body>
+  <h1>Logarithm Practice Simulation</h1>
+  <h2>Tiered Practice: Easy → Medium → Hard</h2>
+  <div class="instructions">
+    <h3>Instructions</h3>
+    <p>Type your answers in plain mathematical form. Use the following guidelines:</p>
+    <ul>
+      <li>Exponents: write as <code>2^3</code> for 2³ (questions will display as superscripts).</li>
+      <li>Fractions: write as <code>1/4</code> for ¼.</li>
+      <li>Logarithms: type as <code>log<sub>2</sub>(8)</code> for log base 2 of 8.</li>
+      <li>Square roots: write as <code>sqrt(9)</code> for √9.</li>
+      <li>Equations: write as <code>x = 8</code> or <code>4^3 = 64</code>.</li>
+    </ul>
+  </div>
+  <div id="quiz"></div>
+  <script>
+    const questions = [
+      { level: 'Easy', q: 'Evaluate: log<sub>2</sub>(8)', answer: '3' },
+      { level: 'Easy', q: 'Evaluate: log<sub>2</sub>(32)', answer: '5' },
+      { level: 'Easy', q: 'Evaluate: log<sub>10</sub>(1000)', answer: '3' },
+      { level: 'Easy', q: 'Rewrite in exponential form: log<sub>4</sub>(64) = 3', answer: '4^3 = 64' },
+      { level: 'Easy', q: 'Rewrite in exponential form: log<sub>5</sub>(25) = 2', answer: '5^2 = 25' }
+    ];
+    const quizDiv = document.getElementById('quiz');
+    questions.forEach((item, index) => {
+      const box = document.createElement('div');
+      box.className = 'question-box';
+      box.innerHTML = `
+        <h3>${item.level} Question ${index+1}</h3>
+        <p class="log">${item.q}</p>
+        <input type="text" id="ans${index}" placeholder="Your answer here">
+        <button onclick="checkAnswer(${index})">Submit</button>
+        <p class="feedback" id="feedback${index}"></p>`;
+      quizDiv.appendChild(box);
+    });
+    function checkAnswer(i) {
+      const userAns = document.getElementById('ans'+i).value.trim();
+      const feedback = document.getElementById('feedback'+i);
+      if(userAns === '') { feedback.textContent = 'Please enter an answer.'; feedback.style.color = 'red'; return; }
+      if(userAns.toLowerCase() === questions[i].answer.toLowerCase()) { feedback.textContent = 'Correct! ✅'; feedback.style.color = 'green'; }
+      else { feedback.textContent = `Not quite. Correct answer: ${questions[i].answer}`; feedback.style.color = 'red'; }
+    }
+  </script>
+</body>
+</html>
